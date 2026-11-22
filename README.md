@@ -46,5 +46,12 @@ docker compose up -d --force-recreate backend
 - One experiment runs at a time. Restarting the backend starts a new experiment;
   previous database records remain, but interrupted experiments are not resumed.
   Reconnection and voting timeouts are not implemented.
-  
+
 Run backend tests with `docker compose run --rm --build backend python -m pytest`.
+
+
+## Optional improvements:
+- AI voting and comments mechanism can be adapted to use LLM API instead of static responses.
+- Tie breaker mechanism can be changed to either chose a player based on round 1 votes or commulative votes. or chose an AI player randomly.
+- A new feature for restarting experiments without rebuilding the backend can also be implemented by creating an admin page which initializes a new experiment by different configs every experiment.
+- Front-end enhancements can also be created to end a discussion if all players click on an end button to finish the discussion, once all players chose to end, the duration can be skipped and voting can start.
